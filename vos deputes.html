@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section Députés</title>
+    <style>
+        
+
+        /* Styles Généraux */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Conteneur Principal (Grille/Flexbox) */
+        .deputes-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Carte Individuelle */
+        .depute-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            width: 260px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e1e6eb;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .depute-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Zone Image et Écharpe */
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            background-color: #eaeaea;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Simulation de l'écharpe tricolore en bas de l'image */
+        .echarpe-sall {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(to right, #008751 33.3%, #fcd116 33.3%, #fcd116 66.6%, #e31b23 66.6%);
+        }
+
+        /* Badge d'âge */
+        .age-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #7fa645;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        /* Contenu texte de la carte */
+        .depute-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .depute-nom {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .depute-detail {
+            font-size: 0.9rem;
+            color: #555;
+            margin: 6px 0;
+        }
+
+        .depute-detail strong {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        /* Bouton Lien Fiche */
+        .btn-fiche {
+            margin-top: auto; /* Pousse le bouton vers le bas */
+            display: inline-block;
+            background-color: #1e5a34;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-fiche:hover {
+            background-color: #143f24;
+        }
+    </style>
+</head>
+<body>
+    <H1> LISTES DES DEPUTES DE LA XV LEGISLATURE </H1>
+
+    <div class="deputes-container">
+
+        <div class="depute-card">
+            <div class="image-container">
+                <img src="https://api.assemblee.sn/storage/thumbnails/CLzCaLr1l1iOBr905rBVeewOXXgJpEcHoEVbqRWg_500.png" alt="Alassane Niang">
+                <div class="echarpe-sall"></div>
+                <div class="age-badge">46 ans</div>
+            </div>
+            <div class="depute-info">
+                <h3 class="depute-nom">AMADOU BA</h3>
+                <p class="depute-detail"><strong>Profession:</strong> Commerçant</p>
+                <p class="depute-detail"><strong>Parti:</strong> Pastef</p>
+                <a href="#" class="btn-fiche">Lien fiche</a>
+            </div>
+        </div>
+
+        <div class="depute-card">
+            <div class="image-container">
+                <img src="https://api.assemblee.sn/storage/thumbnails/1BoUpXg2rTxtxTx6XhqMpZl6LXePM4X4HqKDJcXL_500.png" alt="Guy Marius Sagna">
+                <div class="echarpe-sall"></div>
+                <div class="age-badge">47 ans</div>
+            </div>
+            <div class="depute-info">
+                <h3 class="depute-nom">Guy Marius Sagna</h3>
+                <p class="depute-detail"><strong>Profession:</strong> Assistant Social</p>
+                <p class="depute-detail"><strong>Parti:</strong> Pastef</p>
+                <a href="#" class="btn-fiche">Lien fiche</a>
+            </div>
+        </div>
+
+        <div class="depute-card">
+            <div class="image-container">
+                <img src="https://api.assemblee.sn/storage/thumbnails/Ux10sjifOiZicy0rhiykFJiTmk2OKuiYdrguWTrb_500.png" alt="Jacqueline Sagna">
+                <div class="echarpe-sall"></div>
+                <div class="age-badge">51 ans</div>
+            </div>
+            <div class="depute-info">
+                <h3 class="depute-nom">ANTA BABACAR NGOM</h3>
+                <p class="depute-detail"><strong>Profession:</strong> Transformatrice</p>
+                <p class="depute-detail"><strong>Parti:</strong> Pastef</p>
+                <a href="#" class="btn-fiche">Lien fiche</a>
+            </div>
+        </div>
+
+        <div class="depute-card">
+            <div class="image-container">
+                <img src="https://api.assemblee.sn/storage/thumbnails/W9uAKzqidGXDZmwRsD3lIisGpiobMlYQvZqgKnx4_500.png" alt="Mohamed Sall">
+                <div class="echarpe-sall"></div>
+                <div class="age-badge">63 ans</div>
+            </div>
+            <div class="depute-info">
+                <h3 class="depute-nom">PDF</h3>
+                <p class="depute-detail"><strong>Profession:</strong> Enseignant chercheur vacataire</p>
+                <p class="depute-detail"><strong>Parti:</strong> Pastef</p>
+                <a href="#" class="btn-fiche">Lien fiche</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

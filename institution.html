@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Institution</title>
+    <style>
+        /* Importation d'une police fine et condensée similaire à l'image */
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Barre de navigation principale (verte) */
+        .navbar {
+            background-color: #278137; /* Vert institutionnel identique */
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        /* Conteneur du menu déroulant */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            height: 100%;
+        }
+
+        /* Bouton principal "Institution" */
+        .dropdown-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+            cursor: pointer;
+            height: 100%;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Petite flèche à côté d'Institution */
+        .dropdown-btn::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+
+        /* Liste des liens du menu (cachée par défaut) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #278137;
+            min-width: 240px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        /* Style des liens individuels */
+        .dropdown-content a {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            text-decoration: none;
+            display: block;
+            font-size: 19px;
+            font-weight: 300;
+            transition: all 0.2s ease;
+        }
+
+        /* Effet au survol des liens du menu */
+        .dropdown-content a:hover {
+            background-color: #1e632a; /* Vert un peu plus foncé au survol */
+            padding-left: 30px; /* Léger effet de décalage dynamique */
+            color: white;
+        }
+
+        /* --- LOGIQUE D'AFFICHAGE AU SURVOL --- */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Animation de la flèche quand le menu est ouvert */
+        .dropdown:hover .dropdown-btn::after {
+            transform: translateY(2px) rotate(-135deg);
+        }
+
+        .dropdown:hover .dropdown-btn {
+            background-color: #1e632a;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        
+        <div class="dropdown">
+            <button class="dropdown-btn">Institution</button>
+            
+            <div class="dropdown-content">
+                <a href="#presentation">Présentation</a>
+                <a href="#historique">Historique</a>
+                <a href="#reglement">Règlement intérieur</a>
+                <a href="#administration">Administration</a>
+                <a href="#archives">Archives</a>
+            </div>
+        </div>
+
+    </nav>
+
+</body>
+</html>

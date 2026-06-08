@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplomatie Parlementaire</title>
+    <style>
+        /* Styles Généraux */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Condensed', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f7;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* En-tête / Barre d'outils */
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .title-section {
+            font-size: 28px;
+            font-weight: 800;
+            color: #111;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            border-bottom: 4px solid #f1c40f; /* Ligne jaune sous le titre */
+            padding-bottom: 5px;
+        }
+
+        .search-bar-container {
+            flex-grow: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar-container input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            font-size: 14px;
+        }
+
+        /* Icône de recherche simplifiée en CSS */
+        .search-bar-container::before {
+            content: "🔍";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            background-color: #1e3d2f; /* Vert foncé institutionnel */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            background-color: #142a20;
+        }
+
+        /* Grille des Cartes (Cards) */
+        .cards-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eef0f2;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-date {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .read-more {
+            text-decoration: none;
+            color: #666;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .read-more:hover {
+            color: #111;
+        }
+
+        /* Responsive : Empiler les cartes sur mobile */
+        @media (max-width: 900px) {
+            .header-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-bar-container {
+                max-width: 100%;
+            }
+            .title-section {
+                width: max-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="container">
+        
+        <div class="header-actions">
+            <h2 class="title-section">Diplomatie<br>Parlementaire</h2>
+            
+            <div class="search-bar-container">
+                <input type="text" placeholder="Rechercher par titre">
+            </div>
+            
+            <button class="filter-btn">
+                <span>☰</span> Ancien <span>▼</span>
+            </button>
+        </div>
+
+        <div class="cards-grid">
+            
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://via.placeholder.com/400x200?text=APF+Ceremonie');"></div>
+                <div class="card-content">
+                    <div class="card-date">19/05/2026</div>
+                    <div class="card-title">Clôture des travaux de la 32e Assemblée régionale Afrique de l'Assemblée parlementaire de la Francophonie</div>
+                    <div class="card-description">Clôture des travaux de la 32e Assemblée régionale Afrique de l'Assemblée parlementaire de la Francophonie</div>
+                    <div class="card-footer">
+                        <a href="#" class="read-more">Lire la suite ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://via.placeholder.com/400x200?text=El+Malick+Ndiaye');"></div>
+                <div class="card-content">
+                    <div class="card-date">18/05/2026</div>
+                    <div class="card-title">32e Assemblée régionale Afrique de l'APF : El Malick Ndiaye plaide pour une souveraineté africaine assumée</div>
+                    <div class="card-description">Les travaux de la 32e Assemblée régionale Afrique de l'Assemblée parlementaire de la Francophonie (APF) se sont...</div>
+                    <div class="card-footer">
+                        <a href="#" class="read-more">Lire la suite ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://via.placeholder.com/400x200?text=Debats+APF');"></div>
+                <div class="card-content">
+                    <div class="card-date">18/05/2026</div>
+                    <div class="card-title">Les débats de la 32e Assemblée régionale Afrique de l'APF centrés sur les crises internationales et la souveraineté africaine</div>
+                    <div class="card-description">Après l'ouverture officielle de la 32e Assemblée régionale Afrique de l'Assemblée parlementaire de la Francophonie...</div>
+                    <div class="card-footer">
+                        <a href="#" class="read-more">Lire la suite ➔</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

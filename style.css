@@ -1,0 +1,731 @@
+/* ==========================================================================
+   RESET & CONFIGURATION GLOBALE
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-color: #006633;     /* Vert Drapeau / Institutionnel */
+    --accent-color: #FCD116;      /* Or / Jaune Sénégal */
+    --secondary-accent: #E31B23;  /* Rouge Étoile (optionnel) */
+    --text-dark: #2d3748;
+    --text-light: #718096;
+    --bg-light: #f7fafc;
+    --bg-pure: #ffffff;
+    --footer-bg: #1a202c;
+    --font-main: 'Poppins', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   TOP BAR
+   ========================================================================== */
+.top-bar {
+    background-color: var(--primary-color);
+    border-bottom: 3px solid var(--accent-color);
+    padding: 8px 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.top-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.top-links a {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.top-links a:hover {
+    color: var(--accent-color);
+}
+
+.top-links .btn-citoyen {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 4px;
+}
+
+.top-links .btn-citoyen:hover {
+    background-color: #ffffff;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   MAIN HEADER
+   ========================================================================== */
+.main-header {
+    background-color: var(--bg-pure);
+    padding: 20px 0;
+}
+
+.header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+}
+
+.republique-tag {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.sceau-img {
+    height: 65px;
+    width: auto;
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.logo-text h2 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    letter-spacing: 5px;
+    margin-top: 2px;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    width: 30px;
+    height: 30px;
+    background-color: #edf2f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+.social-icons a:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.search-lang {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-btn {
+    background: none;
+    border: 1px solid #cbd5e0;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.lang-select {
+    padding: 4px 8px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    background: #fff;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+.main-nav {
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-top: 1px solid #edf2f7;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.nav-list li a {
+    display: block;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    border-bottom: 3px solid transparent;
+}
+
+.nav-list li a:hover, 
+.nav-list li a.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: rgba(0, 102, 51, 0.02);
+}
+
+.nav-list li a i {
+    font-size: 0.8rem;
+    margin-left: 3px;
+}
+
+/* ==========================================================================
+   SECTION : LE MOT DU PRÉSIDENT
+   ========================================================================== */
+.mot-president-section {
+    background-color: #ffffff;
+    padding: 50px 0;
+    margin: 30px 0;
+    position: relative;
+    /* Simulation de l'arrière-plan avec le baobab visible sur la vidéo */
+    background-image: linear-gradient(to right, rgba(255,255,255,0.95) 60%, rgba(255,255,255,0.7) 100%), url('https://via.placeholder.com/1200x500?text=Baobab+Background');
+    background-size: cover;
+    background-position: right center;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.mot-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.president-card {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--primary-color);
+}
+
+.president-card .img-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+}
+
+.president-meta {
+    padding-top: 15px;
+    text-align: center;
+}
+
+.president-meta h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.president-meta p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.president-message {
+    padding-right: 20px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.message-text {
+    font-size: 1rem;
+    color: #4a5568;
+    text-align: justify;
+}
+
+.message-text p {
+    margin-bottom: 15px;
+}
+
+.message-text .salutation {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+}
+
+.read-more-btn:hover {
+    border-bottom-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   SECTION : ACTUALITÉS ET AGENDA
+   ========================================================================== */
+.news-agenda-section {
+    padding: 30px 0 60px 0;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.block-title {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    border-left: 4px solid var(--accent-color);
+    padding-left: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.news-item {
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    border-left: 3px solid #e2e8f0;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.news-item:hover {
+    transform: translateX(4px);
+    border-left-color: var(--primary-color);
+}
+
+.news-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.news-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.news-title:hover {
+    color: var(--primary-color);
+}
+
+/* Onglets de l'agenda */
+.tabs-header {
+    display: flex;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.agenda-item {
+    display: flex;
+    gap: 15px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.date-box {
+    background-color: rgba(0, 102, 51, 0.08);
+    color: var(--primary-color);
+    min-width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.date-box .day {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.date-box .month {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.agenda-details h4 {
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.agenda-details p {
+    font-size: 0.88rem;
+    color: #4a5568;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Oswald', sans-serif;
+    background:#111;
+}
+
+.missions-section{
+    position:relative;
+    min-height:100vh;
+    background:#1a1a1a;
+    overflow:hidden;
+    padding:60px 40px;
+}
+
+/* CONTENU */
+
+.container{
+    position:relative;
+    z-index:2;
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.line{
+    width:180px;
+    height:6px;
+    background:#f1c40f;
+    margin:0 auto 30px auto;
+    border-radius:10px;
+}
+
+.description{
+    color:#ddd;
+    text-align:center;
+    line-height:1.8;
+    margin-bottom:50px;
+    font-size:18px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:25px;
+}
+
+.card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:30px;
+    border-radius:12px;
+    min-height:140px;
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    font-size:28px;
+    font-weight:400;
+}
+
+.yellow-card{
+    background:#f1c40f;
+    color:#222;
+}
+
+.white-card{
+    background:white;
+    color:#4b6f5d;
+}
+
+.card button{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    color:#666;
+    font-size:28px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    transform:rotate(90deg);
+}
+
+/* DÉCORATION */
+
+.shapes{
+    position:absolute;
+    right:-50px;
+    top:0;
+    width:300px;
+    height:100%;
+    z-index:1;
+}
+
+.shape{
+    position:absolute;
+    border:8px solid;
+    border-radius:30px;
+}
+
+.red{
+    width:140px;
+    height:220px;
+    border-color:#d63031;
+    right:40px;
+    top:50px;
+}
+
+.yellow{
+    width:160px;
+    height:260px;
+    border-color:#f1c40f;
+    right:100px;
+    top:180px;
+}
+
+.white{
+    width:180px;
+    height:280px;
+    border-color:white;
+    right:0;
+    top:300px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    h1{
+        font-size:36px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .card h2{
+        font-size:22px;
+    }
+}
+
+
+
+/* ==========================================================================
+   FOOTER (Pied de page)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: #e2e8f0;
+    padding: 60px 0 0 0;
+    margin-top: 4px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 4px;
+}
+
+.logo-area.light .logo-text h1 {
+    color: #ffffff;
+}
+
+.logo-area.light .logo-text h2 {
+    color: var(--accent-color);
+}
+
+.footer-desc {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #a0aec0;
+    padding-right: 20px;
+}
+
+.footer-links-block h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.footer-links-block h4::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+.footer-links-block ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links-block ul li a {
+    font-size: 0.85rem;
+    color: #cbd5e0;
+}
+
+.footer-links-block ul li a:hover {
+    color: var(--accent-color);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2d3748;
+    margin-top: 40px;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.bottom-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Adaptabilité mobile)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .header-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .republique-tag { display: none; }
+    .mot-grid, .section-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .logo-area { justify-content: flex-start; }
+}
